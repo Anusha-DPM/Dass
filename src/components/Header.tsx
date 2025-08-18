@@ -1,10 +1,22 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setIsScrolled(scrollTop > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navigationItems = [
     { name: 'Home', hasDropdown: true },
@@ -15,11 +27,17 @@ const Header = () => {
   ];
 
   return (
-    <header className="bg-white relative">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      isScrolled 
+        ? 'bg-white shadow-lg' 
+        : 'bg-white'
+    }`}>
       {/* Main header content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top section - Logo and Contact */}
-        <div className="flex flex-col lg:flex-row items-center justify-between py-6">
+        <div className={`flex flex-col lg:flex-row items-center justify-between transition-all duration-300 ${
+          isScrolled ? 'py-3' : 'py-6'
+        }`}>
           {/* Left side - Logo */}
           <div className="flex-shrink-0 mb-4 lg:mb-0 flex items-center">
             <Image
@@ -27,7 +45,11 @@ const Header = () => {
               alt="Dentistry at SuburbanSquare Logo"
               width={280}
               height={160}
-              className="w-30 h-30 md:w-35 lg:w-70 lg:h-40"
+              className={`transition-all duration-300 ${
+                isScrolled 
+                  ? 'w-24 h-24 md:w-28 lg:w-32 lg:h-20' 
+                  : 'w-30 h-30 md:w-35 lg:w-70 lg:h-40'
+              }`}
               priority
             />
           </div>
@@ -38,11 +60,17 @@ const Header = () => {
             <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4">
               <a 
                 href="tel:610-649-0313" 
-                className="text-[#004681] font-sansation-regular text-[22px] font-[800] hover:text-[#004080] transition-colors"
+                className={`font-sansation-regular font-[800] hover:text-[#004080] transition-all duration-300 ${
+                  isScrolled 
+                    ? 'text-[#004681] text-[18px]' 
+                    : 'text-[#004681] text-[22px]'
+                }`}
               >
                 (610) 649-0313
               </a>
-              <button className="bg-[#004681] text-white px-6 py-2 rounded-full font-sansation-regular hover:bg-[#029fde] transition-colors text-sm lg:text-base">
+              <button className={`bg-[#004681] text-white px-6 py-2 rounded-full font-sansation-regular hover:bg-[#029fde] transition-all duration-300 ${
+                isScrolled ? 'text-xs lg:text-sm py-1.5 px-4' : 'text-sm lg:text-base'
+              }`}>
                 Online Scheduling
               </button>
             </div>
@@ -52,11 +80,17 @@ const Header = () => {
               <ul className="flex space-x-8">
                 {navigationItems.map((item) => (
                   <li key={item.name} className="relative group">
-                    <button className="text-[#004681] font-sansation-bold text-[18px] hover:text-[#3e8bb2] active:text-[#3e8bb2] transition-colors flex items-center space-x-1">
+                    <button className={`font-sansation-bold hover:text-[#3e8bb2] active:text-[#3e8bb2] transition-all duration-300 flex items-center space-x-1 ${
+                      isScrolled 
+                        ? 'text-[#004681] text-[16px]' 
+                        : 'text-[#004681] text-[18px]'
+                    }`}>
                       <span>{item.name}</span>
                       {item.hasDropdown && (
                         <svg 
-                          className="w-4 h-4 ml-1" 
+                          className={`ml-1 transition-all duration-300 ${
+                            isScrolled ? 'w-3 h-3' : 'w-4 h-4'
+                          }`}
                           fill="currentColor" 
                           viewBox="0 0 20 20"
                         >
@@ -82,9 +116,13 @@ const Header = () => {
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden bg-[#003366] text-white p-2 rounded-md hover:bg-[#004080] transition-colors"
+              className={`lg:hidden bg-[#003366] text-white p-2 rounded-md hover:bg-[#004080] transition-all duration-300 ${
+                isScrolled ? 'p-1.5' : 'p-2'
+              }`}
             >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className={`transition-all duration-300 ${
+                isScrolled ? 'w-5 h-5' : 'w-6 h-6'
+              }`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
@@ -119,7 +157,9 @@ const Header = () => {
       </div>
 
       {/* Gold gradient underline */}
-      <div className="h-[15px] bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#FFD700]"></div>
+      <div className={`h-[15px] bg-gradient-to-r from-[#B8860B] via-[#D4AF37] to-[#FFD700] transition-all duration-300 ${
+        isScrolled ? 'h-[8px]' : 'h-[15px]'
+      }`}></div>
     </header>
   );
 };

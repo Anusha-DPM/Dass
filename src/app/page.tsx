@@ -13,18 +13,19 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
-                        <Header />
-                  <ImageSlider />
-                  <InvisalignSection />
-                  <TopRatedSection />
-                  <SeeResultsSection />
-                  <TourOfficeSection />
-                  <GoatAwardSection />
-                  <AskExpertSection />
-                  <CosmeticDentistrySection />
-                  <AwardSection />
-
-      <Footer />
+      <Header />
+      <div className="pt-[120px] md:pt-[140px] lg:pt-[160px]">
+        <ImageSlider />
+        <InvisalignSection />
+        <TopRatedSection />
+        <SeeResultsSection />
+        <TourOfficeSection />
+        <GoatAwardSection />
+        <AskExpertSection />
+        <CosmeticDentistrySection />
+        <AwardSection />
+        <Footer />
+      </div>
     </div>
   );
 }
