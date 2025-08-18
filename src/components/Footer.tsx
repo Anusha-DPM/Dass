@@ -79,8 +79,8 @@ export default function Footer() {
               </div>
 
                                              {/* Right Column - Business Hours */}
-                <div className="space-y-4">
-                  <div className="space-y-2 font-sansation-regular text-[18px] text-right">
+                <div className="space-y-2">
+                  <div className="space-y-1 font-sansation-regular text-[18px] text-right">
                     <div>
                       <span>Mon:7:00 AM - 5:00 PM</span>
                     </div>
