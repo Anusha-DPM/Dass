@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function InvisalignSection() {
   return (
                 <section className="w-full bg-[#004B87] py-8 md:py-12 lg:py-16 mt-2.5">
@@ -43,102 +45,84 @@ export default function InvisalignSection() {
             <div className="bg-white py-8">
               <div className="flex justify-center items-center gap-3 overflow-x-auto">
                 {/* Award 1 - Diamond+ Invisalign Provider 2024 */}
-                <img 
+                <Image 
                   src="/images/award1.png" 
                   alt="Diamond+ Invisalign Provider 2024" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award1.png');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 2 - Diamond+ Invisalign Provider Top 1% 2023 */}
-                <img 
+                <Image 
                   src="/images/award2.png" 
                   alt="Diamond+ Invisalign Provider Top 1% 2023" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award2.png');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 3 - Diamond+ Invisalign Provider Top 1% 2022 */}
-                <img 
+                <Image 
                   src="/images/award3.png" 
                   alt="Diamond+ Invisalign Provider Top 1% 2022" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award3.png');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 4 - Diamond+ Invisalign Provider Top 1% 2021 */}
-                <img 
+                <Image 
                   src="/images/award4.jpg" 
                   alt="Diamond+ Invisalign Provider Top 1% 2021" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award4.jpg');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 5 - Diamond+ Invisalign Provider Top 1% 2020 */}
-                <img 
+                <Image 
                   src="/images/award5.png" 
                   alt="Diamond+ Invisalign Provider Top 1% 2020" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award5.png');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 6 - Diamond+ Invisalign Provider Top 1% 2019 */}
-                <img 
+                <Image 
                   src="/images/award6.png" 
                   alt="Diamond+ Invisalign Provider Top 1% 2019" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award6.png');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 7 - Diamond+ Invisalign Provider 2018 */}
-                <img 
+                <Image 
                   src="/images/award7.jpg" 
                   alt="Diamond+ Invisalign Provider 2018" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award7.jpg');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 8 - Best of the Main Line and Western Suburbs 2022 */}
-                <img 
+                <Image 
                   src="/images/award8.jpg" 
                   alt="Best of the Main Line and Western Suburbs 2022" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award8.jpg');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
                 
                 {/* Award 9 - American Academy Clear Aligners Top Invisalign Dentist 2019 */}
-                <img 
+                <Image 
                   src="/images/award9.jpg" 
                   alt="American Academy Clear Aligners Top Invisalign Dentist 2019" 
+                  width={64}
+                  height={64}
                   className="w-16 h-16 border border-gray-200" 
-                  onError={(e) => {
-                    console.error('Failed to load award9.jpg');
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
                 />
               </div>
             </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function CosmeticDentistrySection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -46,7 +47,7 @@ export default function CosmeticDentistrySection() {
             {/* Left Column - Text Content */}
             <div className="space-y-6">
               <p className="text-gray-700 font-sansation-regular text-base md:text-lg leading-relaxed">
-                Your smile is often your first impression you make, so it's important to have a smile that you are confident in showing. Our office is known for high-quality cosmetic work with great aesthetics.
+                Your smile is often your first impression you make, so it&apos;s important to have a smile that you are confident in showing. Our office is known for high-quality cosmetic work with great aesthetics.
               </p>
               
               <p className="text-gray-700 font-sansation-regular text-base md:text-lg leading-relaxed">
@@ -75,9 +76,11 @@ export default function CosmeticDentistrySection() {
             <div className="relative">
               {/* Main Before & After Image */}
               <div className="relative mb-6">
-                <img 
+                <Image 
                   src={beforeAfterImages[currentImageIndex].mainImage} 
                   alt="Before and After Dental Treatment" 
+                  width={800}
+                  height={320}
                   className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
                 />
                 
@@ -114,9 +117,11 @@ export default function CosmeticDentistrySection() {
               {/* Smaller Before & After Images */}
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div className="relative">
-                  <img 
+                  <Image 
                     src={beforeAfterImages[currentImageIndex].smallImage1} 
                     alt="Before Treatment" 
+                    width={400}
+                    height={96}
                     className="w-full h-24 object-cover rounded-lg shadow-md"
                   />
                   <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded-full">
@@ -124,9 +129,11 @@ export default function CosmeticDentistrySection() {
                   </div>
                 </div>
                 <div className="relative">
-                  <img 
+                  <Image 
                     src={beforeAfterImages[currentImageIndex].smallImage2} 
                     alt="After Treatment" 
+                    width={400}
+                    height={96}
                     className="w-full h-24 object-cover rounded-lg shadow-md"
                   />
                   <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded-full">

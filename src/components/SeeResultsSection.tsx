@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function SeeResultsSection() {
   return (
     <section className="w-full bg-white py-8 md:py-12">
@@ -16,9 +18,11 @@ export default function SeeResultsSection() {
             <div className="group cursor-pointer transform transition-all duration-300 hover:scale-105">
               <div className="relative overflow-hidden rounded-lg shadow-lg">
                 {/* Video Thumbnail */}
-                <img 
+                <Image 
                   src="/images/testimonial-video-slide.704e1603.jpg" 
                   alt="Video Testimonial Thumbnail" 
+                  width={800}
+                  height={320}
                   className="w-full h-64 md:h-80 object-cover transition-transform duration-300 group-hover:scale-110"
                 />
                 
@@ -42,9 +46,11 @@ export default function SeeResultsSection() {
              <div className="group cursor-pointer transform transition-all duration-300 hover:scale-105">
                <div className="relative overflow-hidden rounded-lg shadow-lg">
                  {/* Before & After Image */}
-                 <img 
+                 <Image 
                    src="/images/before-after-home.jpg" 
                    alt="Before and After Treatment Results" 
+                   width={800}
+                   height={320}
                    className="w-full h-64 md:h-80 object-cover transition-transform duration-300 group-hover:scale-110"
                  />
                </div>

@@ -3,13 +3,14 @@
 import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
+import Image from 'next/image';
 
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
 
 export default function AskExpertSection() {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<{ swiper: { slideNext: () => void; slidePrev: () => void } } | null>(null);
 
   const goNext = () => {
     if (swiperRef.current && swiperRef.current.swiper) {
@@ -99,9 +100,11 @@ export default function AskExpertSection() {
                     <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                       {/* Video Thumbnail */}
                       <div className="relative overflow-hidden">
-                        <img 
+                        <Image 
                           src={video.image} 
                           alt="Video thumbnail"
+                          width={400}
+                          height={224}
                           className="w-full h-48 md:h-56 object-cover transition-transform duration-300 group-hover:scale-110"
                         />
                         

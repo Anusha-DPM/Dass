@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function TopRatedSection() {
   return (
     <section className="w-full bg-gray-50 py-16 md:py-20">
@@ -15,9 +17,11 @@ export default function TopRatedSection() {
                          {/* Google Reviews */}
              <div className="text-center">
                <div className="mb-4">
-                                   <img 
+                                   <Image 
                     src="/images/google.png" 
                     alt="Google" 
+                    width={200}
+                    height={100}
                     className="w-[200px] h-[100px] mx-auto object-contain"
                   />
                </div>
@@ -37,9 +41,11 @@ export default function TopRatedSection() {
                          {/* Facebook Reviews */}
              <div className="text-center">
                <div className="mb-4">
-                                   <img 
+                                   <Image 
                     src="/images/facebook.png" 
                     alt="Facebook" 
+                    width={200}
+                    height={100}
                     className="w-[200px] h-[100px] mx-auto object-contain"
                   />
                </div>
@@ -59,9 +65,11 @@ export default function TopRatedSection() {
                          {/* Yelp Reviews */}
              <div className="text-center">
                <div className="mb-4">
-                                   <img 
+                                   <Image 
                     src="/images/yelp.png" 
                     alt="Yelp" 
+                    width={200}
+                    height={100}
                     className="w-[200px] h-[100px] mx-auto object-contain"
                   />
                </div>
