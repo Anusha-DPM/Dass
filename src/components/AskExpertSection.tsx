@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { Swiper, SwiperSlide, type SwiperRef } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
 import Image from 'next/image';
 
@@ -10,7 +10,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 export default function AskExpertSection() {
-  const swiperRef = useRef<{ swiper: { slideNext: () => void; slidePrev: () => void } } | null>(null);
+  const swiperRef = useRef<SwiperRef>(null);
 
   const goNext = () => {
     if (swiperRef.current && swiperRef.current.swiper) {
