@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 export default function CosmeticDentistrySection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const beforeAfterImages = [
     {
@@ -27,6 +29,23 @@ export default function CosmeticDentistrySection() {
     }
   ];
 
+  // Auto-carousel functionality
+  useEffect(() => {
+    if (!isPaused) {
+      intervalRef.current = setInterval(() => {
+        setCurrentImageIndex((prevIndex) => 
+          prevIndex === beforeAfterImages.length - 1 ? 0 : prevIndex + 1
+        );
+      }, 3000); // Change image every 3 seconds
+    }
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [isPaused, beforeAfterImages.length]);
+
   const nextImage = () => {
     setCurrentImageIndex((prevIndex) => 
       prevIndex === beforeAfterImages.length - 1 ? 0 : prevIndex + 1
@@ -37,6 +56,17 @@ export default function CosmeticDentistrySection() {
     setCurrentImageIndex((prevIndex) => 
       prevIndex === 0 ? beforeAfterImages.length - 1 : prevIndex - 1
     );
+  };
+
+  const pauseCarousel = () => {
+    setIsPaused(true);
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+  };
+
+  const resumeCarousel = () => {
+    setIsPaused(false);
   };
 
   return (
@@ -81,13 +111,17 @@ export default function CosmeticDentistrySection() {
             {/* Right Column - Image Carousel */}
             <div className="relative">
               {/* Main Before & After Image */}
-              <div className="relative mb-6">
+              <div 
+                className="relative mb-6"
+                onMouseEnter={pauseCarousel}
+                onMouseLeave={resumeCarousel}
+              >
                 <Image 
                   src={beforeAfterImages[currentImageIndex].mainImage} 
                   alt="Before and After Dental Treatment" 
                   width={800}
                   height={320}
-                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
+                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg transition-opacity duration-500"
                 />
                 
                 {/* Navigation Arrows */}
@@ -111,12 +145,22 @@ export default function CosmeticDentistrySection() {
                   </svg>
                 </button>
 
-
+                {/* Image Indicators */}
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                  {beforeAfterImages.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentImageIndex(index)}
+                      className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                        index === currentImageIndex 
+                          ? 'bg-white scale-125' 
+                          : 'bg-white/50 hover:bg-white/75'
+                      }`}
+                      aria-label={`Go to image ${index + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
-
-
-
-
             </div>
           </div>
 

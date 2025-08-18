@@ -7,6 +7,7 @@ import TourOfficeSection from "@/components/TourOfficeSection";
 import GoatAwardSection from "@/components/GoatAwardSection";
 import AskExpertSection from "@/components/AskExpertSection";
 import CosmeticDentistrySection from "@/components/CosmeticDentistrySection";
+import AwardSection from "@/components/AwardSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
                   <GoatAwardSection />
                   <AskExpertSection />
                   <CosmeticDentistrySection />
+                  <AwardSection />
 
       <Footer />
     </div>

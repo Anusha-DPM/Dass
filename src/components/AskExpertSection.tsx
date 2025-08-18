@@ -1,16 +1,28 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Swiper, SwiperSlide, type SwiperRef } from 'swiper/react';
-import { Pagination } from 'swiper/modules';
 import Image from 'next/image';
 
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/pagination';
 
 export default function AskExpertSection() {
   const swiperRef = useRef<SwiperRef>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Custom autoplay implementation
+  useEffect(() => {
+    if (!isPaused) {
+      const interval = setInterval(() => {
+        if (swiperRef.current && swiperRef.current.swiper) {
+          swiperRef.current.swiper.slideNext();
+        }
+      }, 3000);
+
+      return () => clearInterval(interval);
+    }
+  }, [isPaused]);
 
   const goNext = () => {
     if (swiperRef.current && swiperRef.current.swiper) {
@@ -24,6 +36,14 @@ export default function AskExpertSection() {
     }
   };
 
+  const pauseAutoplay = () => {
+    setIsPaused(true);
+  };
+
+  const resumeAutoplay = () => {
+    setIsPaused(false);
+  };
+
   const expertVideos = [
     {
       id: 1,
@@ -31,7 +51,7 @@ export default function AskExpertSection() {
       title: "",
       expert: "",
       practice: "",
-      youtubeUrl: "https://youtu.be/example1"
+      youtubeUrl: "https://youtu.be/Ytb85Hgtd88"
     },
     {
       id: 2,
@@ -39,7 +59,7 @@ export default function AskExpertSection() {
       title: "",
       expert: "",
       practice: "",
-      youtubeUrl: "https://youtu.be/example2"
+      youtubeUrl: "https://youtu.be/mO6IynJccIo"
     },
     {
       id: 3,
@@ -47,7 +67,15 @@ export default function AskExpertSection() {
       title: "",
       expert: "",
       practice: "",
-      youtubeUrl: "https://youtu.be/example3"
+      youtubeUrl: "https://youtu.be/DZGC5VAyd7Q"
+    },
+    {
+      id: 4,
+      image: "/images/video5-img.jpg",
+      title: "",
+      expert: "",
+      practice: "",
+      youtubeUrl: "https://youtu.be/mO6IynJccIo"
     }
   ];
 
@@ -65,10 +93,13 @@ export default function AskExpertSection() {
           </h2>
           
           {/* Swiper Carousel */}
-          <div className="relative">
+          <div 
+            className="relative"
+            onMouseEnter={pauseAutoplay}
+            onMouseLeave={resumeAutoplay}
+          >
             <Swiper
               ref={swiperRef}
-              modules={[Pagination]}
               spaceBetween={24}
               slidesPerView={1}
               breakpoints={{
@@ -81,14 +112,10 @@ export default function AskExpertSection() {
                   spaceBetween: 32,
                 },
               }}
-              pagination={{
-                clickable: true,
-                el: '.swiper-pagination',
-                bulletClass: 'swiper-pagination-bullet',
-                bulletActiveClass: 'swiper-pagination-bullet-active',
-              }}
+              speed={800}
               className="!pb-12"
               loop={true}
+              allowTouchMove={true}
             >
               {expertVideos.map((video) => (
                 <SwiperSlide key={video.id}>
@@ -141,9 +168,6 @@ export default function AskExpertSection() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
-            
-            {/* Custom Pagination */}
-            <div className="swiper-pagination flex justify-center space-x-2 mt-6"></div>
           </div>
         </div>
       </div>
