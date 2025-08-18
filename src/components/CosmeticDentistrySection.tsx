@@ -9,15 +9,21 @@ export default function CosmeticDentistrySection() {
   const beforeAfterImages = [
     {
       id: 1,
-      mainImage: "/images/before-after-home.jpg",
-      smallImage1: "/images/smile-with-confidence-slide.f1cbdca1.jpg",
-      smallImage2: "/images/see-what-others-slide.8281e1ac.jpg"
+      mainImage: "/images/cos-slider-image 1.jpg",
+      smallImage1: "/images/cos-slider-image 2.jpg",
+      smallImage2: "/images/cos-slider-image 3.jpg"
     },
     {
       id: 2,
-      mainImage: "/images/smile-with-confidence-slide.f1cbdca1.jpg",
-      smallImage1: "/images/see-what-others-slide.8281e1ac.jpg",
-      smallImage2: "/images/testimonial-video-slide.704e1603.jpg"
+      mainImage: "/images/cos-slider-image 4.jpg",
+      smallImage1: "/images/cos-slider-image 5.jpg",
+      smallImage2: "/images/cos-slider-image 6.jpg"
+    },
+    {
+      id: 3,
+      mainImage: "/images/cos-slider-image 7.jpg",
+      smallImage1: "/images/cos-slider-image 8.jpg",
+      smallImage2: "/images/cos-slider-image 9.jpg"
     }
   ];
 
@@ -46,11 +52,11 @@ export default function CosmeticDentistrySection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-12">
             {/* Left Column - Text Content */}
             <div className="space-y-6">
-              <p className="text-gray-700 font-sansation-regular text-base md:text-lg leading-relaxed">
+              <p className="text-gray-700 font-sansation-regular text-[16px] leading-relaxed">
                 Your smile is often your first impression you make, so it&apos;s important to have a smile that you are confident in showing. Our office is known for high-quality cosmetic work with great aesthetics.
               </p>
               
-              <p className="text-gray-700 font-sansation-regular text-base md:text-lg leading-relaxed">
+              <p className="text-gray-700 font-sansation-regular text-[16px] leading-relaxed">
                 Our office offers a full line of cosmetic dentistry services, including:
               </p>
               
@@ -64,7 +70,7 @@ export default function CosmeticDentistrySection() {
                 ].map((service, index) => (
                   <li key={index} className="flex items-center space-x-3">
                     <div className="w-2 h-2 bg-[#004B87] rounded-full flex-shrink-0"></div>
-                    <span className="text-gray-700 font-sansation-regular text-base md:text-lg">
+                    <span className="text-gray-700 font-sansation-regular text-[16px]">
                       {service}
                     </span>
                   </li>
@@ -105,48 +111,12 @@ export default function CosmeticDentistrySection() {
                   </svg>
                 </button>
 
-                {/* Before/After Labels */}
-                <div className="absolute top-4 left-4 bg-white bg-opacity-90 px-3 py-1 rounded-full">
-                  <span className="text-sm font-sansation-bold text-[#004B87]">BEFORE</span>
-                </div>
-                <div className="absolute top-4 right-4 bg-white bg-opacity-90 px-3 py-1 rounded-full">
-                  <span className="text-sm font-sansation-bold text-[#004B87]">AFTER</span>
-                </div>
+
               </div>
 
-              {/* Smaller Before & After Images */}
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                <div className="relative">
-                  <Image 
-                    src={beforeAfterImages[currentImageIndex].smallImage1} 
-                    alt="Before Treatment" 
-                    width={400}
-                    height={96}
-                    className="w-full h-24 object-cover rounded-lg shadow-md"
-                  />
-                  <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded-full">
-                    <span className="text-xs font-sansation-bold text-[#004B87]">Before</span>
-                  </div>
-                </div>
-                <div className="relative">
-                  <Image 
-                    src={beforeAfterImages[currentImageIndex].smallImage2} 
-                    alt="After Treatment" 
-                    width={400}
-                    height={96}
-                    className="w-full h-24 object-cover rounded-lg shadow-md"
-                  />
-                  <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded-full">
-                    <span className="text-xs font-sansation-bold text-[#004B87]">After</span>
-                  </div>
-                </div>
-              </div>
 
-              {/* Attribution */}
-              <div className="text-center text-gray-600 font-sansation-regular text-sm">
-                <p>Images by Dentistry at SuburbanSquare.com</p>
-                <p>Michael I. Wollock, D.M.D. (610) 649-0313</p>
-              </div>
+
+
             </div>
           </div>
 
