@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "/fonts/sansation.css";
 
 export const metadata: Metadata = {
   title: "Dentistry at SuburbanSquare - Michael L. Wollock, D.M.D.",
@@ -13,9 +14,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="stylesheet" href="/fonts/sansation.css" />
-      </head>
       <body className="font-sans antialiased">
         {children}
       </body>

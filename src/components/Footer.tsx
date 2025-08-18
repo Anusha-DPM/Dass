@@ -38,7 +38,7 @@ export default function Footer() {
               {/* Center Column - Quote & Social Media */}
               <div className="space-y-6 text-center md:text-left">
                 <blockquote className="italic font-sansation-regular text-base md:text-lg leading-relaxed">
-                  "Your smile is your FIRST IMPRESSION. Make it COUNT with QUALITY dental care."
+                  &ldquo;Your smile is your FIRST IMPRESSION. Make it COUNT with QUALITY dental care.&rdquo;
                 </blockquote>
                 
                 {/* Social Media Icons */}
